@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #16181d; /* ตัวอักษรหลัก, header */
+  --ink-soft: #5a6070; /* ตัวอักษรรอง */
+  --paper: #f7f6f2; /* พื้นหลังเว็บ */
+  --surface: #ffffff; /* การ์ด */
+  --line: #e2e0d9; /* เส้นคั่น, ขอบ */
+  --brand: #7a2e3a; /* แดงหมึกตรายาง */
+  --brand-soft: #f5e9eb;
+
+  --wait-pay: #b45309; /* รอจ่าย  — ส้มอำพัน */
+  --wait-work: #1d4ed8; /* รอทำ    — น้ำเงิน */
+  --done: #15803d; /* เสร็จ   — เขียว */
+  --cancelled: #6b7280; /* ยกเลิก  — เทา */
+  --danger: #b91c1c;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: "IBM Plex Sans Thai", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Anuphan", sans-serif;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  /* Visible focus ring everywhere (SPEC 9.5) */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(22, 24, 29, 0.06);
+  }
+
+  /* Primary button — brand only, never a status color */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 150ms ease-out, opacity 150ms ease-out;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #6a2833;
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover {
+    background: var(--brand-soft);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+  }
+  .input::placeholder {
+    color: #9ca3af;
+  }
+
+  .label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Receipt perforation: dashed line with round notches at each edge. */
+  .perforation {
+    position: relative;
+    height: 0;
+    border-top: 2px dashed var(--line);
+    margin: 0 24px;
+  }
+  .perforation::before,
+  .perforation::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .perforation::before {
+    left: -36px;
+  }
+  .perforation::after {
+    right: -36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
